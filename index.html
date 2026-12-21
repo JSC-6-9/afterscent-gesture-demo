@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>余味 · AfterScent</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./ui.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<output>正在准备场景…</output>
+<div class="brand"><svg viewBox="0 0 52 52"><path d="M9 43C-1 33 10 26 22 24S39 15 23 6Q24 12 15 17Q8 20 10 26M37 21Q45 28 27 31T16 42Q26 49 42 41Q52 36 42 31"/><path stroke="#ad7837" d="M44 5v10M39 10h10"/></svg><div>余味<small>AFTERSCENT</small></div></div>
+<header><div class="pill"><button id="live" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>实时</button><button id="trace"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 5l8 12 8-12m-5 1 5-1 1 5"/></svg>光线追踪</button></div>
+<button id="settings" aria-label="场景调节" aria-controls="panel" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M2 7h10m5 0h5M2 17h5m5 0h10"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg></button></header>
+<section id="panel">
+<div class="row"><strong>场景调节</strong><button id="reset">恢复默认</button></div>
+<div id="sliders"></div>
+<label class="row">屏幕空间反射 <input type="checkbox" id="reflect" checked></label>
+<label class="row">渲染画质<select id="quality" aria-label="渲染画质"><option value="flow">流畅</option><option value="balanced" selected>均衡</option><option value="ultra">极致画质</option><option value="ray">光线追踪</option></select></label>
+<div id="tools"><button id="motion" title="空格">暂停</button><button id="showStats" aria-pressed="false" title="P">性能</button></div>
+<p>拖动旋转 · 滚轮缩放 · 双击复位<br>空格暂停动态效果 · H 隐藏界面</p>
+</section>
+<aside id="hand"><button id="camera" aria-pressed="false" disabled>开启手势</button>
+<div id="monitor" hidden><video muted playsinline></video><canvas width="320" height="240"></canvas></div>
+<div id="feedback" role="status" hidden></div><div id="guide" hidden>张手分解并旋转 · 握拳聚合<br>捏合选择照片 · 视频仅本机处理</div></aside>
+<footer>
+<nav class="pill" aria-label="观察角度"><button>默认视角</button><button>正面</button><button>侧面</button><button>背面</button><button>顶部</button></nav>
+<div id="pieces" class="pill"><button id="breakup" title="S 分解 / T 聚合">分解</button><button id="add">添加照片</button><input hidden type="file" id="files" multiple accept="image/*"></div>
+</footer>
+<pre id="meters" hidden></pre><div id="notice" role="status" hidden></div>
+<div id="album" role="dialog" aria-label="照片预览" hidden>
+<img id="photo" alt="选中照片">
+<div class="pill"><button id="previous" aria-label="上一张">←</button><span id="counter"></span><button id="next" aria-label="下一张">→</button><button id="remove" title="仅从场景移除">移除</button><button id="dismiss">关闭</button></div></div>
+<script type="module" src="./app.js"></script>
+</html>
